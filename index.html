@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Tourism Platform</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 Arial,sans-serif;background:#f4f6f0;color:#18352e}button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+#loginPage{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#dcebd8,#f4f6f0)}.login-card{width:min(100%,420px);background:white;padding:32px;border-radius:18px;box-shadow:0 12px 40px #18352e1c}.login-card h1{text-align:center;margin:0}.login-card>p{text-align:center;color:#68786f;margin:5px 0 22px}.login-card label{display:block;font-weight:bold;margin:14px 0 5px}.login-card input{width:100%;padding:12px;border:1px solid #cbd6cb;border-radius:8px}.pass-wrap{display:flex}.pass-wrap input{border-radius:8px 0 0 8px}.eye{border:1px solid #cbd6cb;border-left:0;background:#f5f7f2;border-radius:0 8px 8px 0;padding:0 13px}.primary{border:0;background:#18352e;color:white;padding:12px 18px;border-radius:8px;font-weight:bold}.login-card .primary{width:100%;margin-top:20px}.login-card .primary:hover,.book:hover{background:#285448}.error{color:#a33b32;font-size:13px;min-height:20px}
+header{background:#18352e;color:white;padding:15px 7%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}header h1{font-size:22px;margin:0}nav{display:flex;align-items:center;gap:17px;flex-wrap:wrap}nav a{color:white;text-decoration:none}.logout{border:0;border-radius:7px;background:#d8ef75;padding:9px 13px;font-weight:bold}.hero{text-align:center;padding:43px 7%;background:linear-gradient(120deg,#dcebd8,#f4f6f0)}.hero h2{font-size:36px;margin:0 0 6px}.hero p{margin:0;color:#52665b}.wrap{padding:35px 7%}.wrap h2{text-align:center;margin:0 0 8px}.sub{text-align:center;color:#66766d;margin:0 auto 22px}.search{max-width:620px;display:flex;gap:8px;margin:20px auto 26px}.search input{flex:1;min-width:0;padding:12px;border:1px solid #cbd6cb;border-radius:8px}.search button{border:0;border-radius:8px;background:#18352e;color:white;padding:0 18px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:17px}.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 5px 18px #18352e12}.pic{height:90px;display:grid;place-items:center;font-size:42px;background:linear-gradient(135deg,#a8c7a5,#e8c591)}.content{padding:17px}.content h3{margin:0 0 7px}.content p{margin:0;color:#5d7065;font-size:14px}.cost{margin:12px 0;padding:10px;background:#f0f5ec;border-radius:8px;font-size:13px}.cost b{display:block;color:#18352e;font-size:15px}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}.book{display:inline-block;text-decoration:none;background:#18352e;color:white;padding:9px 12px;border-radius:7px;font-size:13px;font-weight:bold}.video-section{background:#e6eee3}.video-tools{max-width:850px;margin:auto;background:white;padding:20px;border-radius:14px}.video-tools label{display:block;font-weight:bold;margin:8px 0}.video-tools select{width:100%;padding:11px;border:1px solid #cbd6cb;border-radius:8px}.prompt{white-space:pre-wrap;background:#f2f5ef;padding:13px;border-radius:8px;margin-top:14px;color:#43594b}.about{text-align:center;background:#e1ebdf}.about p{max-width:760px;margin:auto}footer{text-align:center;background:#18352e;color:white;padding:18px}.note{font-size:12px;color:#718079}
+@media(max-width:600px){header{justify-content:center}nav{justify-content:center}.hero h2{font-size:30px}.wrap{padding:30px 5%}.search button{padding:0 12px}}
+</style>
+</head>
+<body>
+<main id="loginPage">
+  <form class="login-card" id="loginForm">
+    <h1>✦ Smart Tourism</h1><p>Sign in to explore destinations and plan your trip.</p>
+    <label for="loginName">Name</label><input id="loginName" type="text" placeholder="Enter your name" autocomplete="name" required>
+    <label for="email">Email address</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+    <label for="password">Password</label><div class="pass-wrap"><input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button class="eye" id="togglePassword" type="button" aria-label="Show password" title="Show password">👁</button></div>
+    <p class="error" id="loginError" aria-live="polite"></p><button class="primary" type="submit">Login</button>
+    <p class="note">Demo sign-in only. This page does not save or verify passwords.</p>
+  </form>
+</main>
+
+<div id="site" class="hidden">
+  <header><h1>✦ Smart Tourism</h1><nav><a href="#destinations">Destinations</a><a href="#videos">AI video ideas</a><a href="#about">About</a><button class="logout" id="logout">Log out</button></nav></header>
+  <section class="hero"><h2 id="welcome">Explore the world, smarter</h2><p>Search places, compare sample stay costs, and find booking options.</p></section>
+  <section class="wrap" id="destinations"><h2>Find your next destination</h2><p class="sub">Choose a place to see highlights and illustrative accommodation budgets.</p>
+    <div class="search"><input type="search" id="search" placeholder="Search Ooty, Paris, Kochi..." aria-label="Search destinations"><button id="searchBtn" type="button">Search</button></div>
+    <div class="cards" id="cards"></div>
+  </section>
+  <section class="wrap video-section" id="videos"><h2>AI travel video idea</h2><p class="sub">Choose a destination to create a prompt for an AI video tool.</p>
+    <div class="video-tools"><label for="videoPlace">Destination</label><select id="videoPlace"></select><button class="primary" id="makePrompt" type="button" style="margin-top:12px">Create video prompt</button><div class="prompt hidden" id="prompt" aria-live="polite"></div><p class="note">This demo writes a prompt only; it does not generate or play a video. Use the prompt with an AI video service.</p></div>
+  </section>
+  <section class="wrap about" id="about"><h2>About Smart Tourism</h2><p>Discover destinations, learn about local highlights, and find accommodation search options in one place. The sample budgets below are for demonstration and are not live prices or booking offers.</p></section>
+  <footer>Smart Tourism Platform · Explore thoughtfully and travel responsibly</footer>
+</div>
+
+<script>
+const destinations=[
+ {name:"Ooty",icon:"🌿",type:"Tamil Nadu · Hill station",about:"A Nilgiri hill station known for tea gardens, Ooty Lake, botanical gardens, and scenic mountain railway journeys.",stay:"₹2,000–₹6,000",query:"Ooty, Tamil Nadu"},
+ {name:"Dindigul",icon:"🏯",type:"Tamil Nadu · History",about:"Explore the historic hilltop fort, views of the surrounding area, local markets, and regional food.",stay:"₹1,500–₹4,000",query:"Dindigul, Tamil Nadu"},
+ {name:"Malaikottai Rockfort, Tiruchirappalli",icon:"🛕",type:"Tamil Nadu · Heritage",about:"A famous rock formation in Trichy with historic temples and steps leading to views over the city.",stay:"₹1,500–₹5,000",query:"Tiruchirappalli, Tamil Nadu"},
+ {name:"Chennai",icon:"🌊",type:"Tamil Nadu · Coastal city",about:"Discover beaches, museums, historic buildings, music, and a wide variety of local food.",stay:"₹2,000–₹7,000",query:"Chennai, India"},
+ {name:"Coorg (Kodagu)",icon:"☕",type:"Karnataka · Nature",about:"Known for coffee plantations, forested hills, waterfalls, outdoor walks, and Kodava culture.",stay:"₹2,500–₹8,000",query:"Coorg, Karnataka"},
+ {name:"Kochi (Cochin)",icon:"⛵",type:"Kerala · Coastal city",about:"A historic port city with Fort Kochi, waterfront views, cafés, and nearby backwater experiences.",stay:"₹2,000–₹7,000",query:"Kochi, Kerala"},
+ {name:"Maldives",icon:"🏝️",type:"Island country · Ocean",about:"An Indian Ocean island destination known for clear water, coral reefs, beaches, and boat trips.",stay:"₹8,000–₹30,000",query:"Maldives"},
+ {name:"Kodaikanal",icon:"🌲",type:"Tamil Nadu · Hill station",about:"A hill town with a cool climate, forest trails, scenic viewpoints, and Kodaikanal Lake.",stay:"₹2,000–₹6,000",query:"Kodaikanal, Tamil Nadu"},
+ {name:"Delhi",icon:"🏛️",type:"India · Capital region",about:"Explore historic monuments, museums, markets, and landmarks such as the Red Fort and Qutub Minar.",stay:"₹2,000–₹8,000",query:"Delhi, India"},
+ {name:"Coimbatore",icon:"⛰️",type:"Tamil Nadu · City",about:"A city near the Western Ghats, with local markets, Marudhamalai Temple, and nearby nature spots.",stay:"₹1,800–₹6,000",query:"Coimbatore, Tamil Nadu"},
+ {name:"Paris",icon:"🗼",type:"France · Art & culture",about:"Known for the Eiffel Tower, the Louvre, historic neighborhoods, cafés, and the River Seine.",stay:"₹10,000–₹30,000",query:"Paris, France"},
+ {name:"Himachal Pradesh",icon:"🏔️",type:"India · Mountains",about:"A northern Indian state with Himalayan scenery, valleys, forests, and places such as Shimla and Manali.",stay:"₹2,000–₹8,000",query:"Himachal Pradesh, India"},
+ {name:"Madurai",icon:"🪷",type:"Tamil Nadu · Heritage",about:"A historic city known for Meenakshi Amman Temple, lively markets, and regional cuisine.",stay:"₹1,500–₹5,000",query:"Madurai, Tamil Nadu"},
+ {name:"Mysuru (Mysore)",icon:"👑",type:"Karnataka · Heritage",about:"Visit the palace, gardens, markets, and cultural attractions of this historic city.",stay:"₹2,000–₹6,000",query:"Mysuru, Karnataka"},
+ {name:"Munnar",icon:"🍃",type:"Kerala · Tea gardens",about:"A hill region with tea plantations, misty viewpoints, walking trails, and mountain scenery.",stay:"₹2,500–₹8,000",query:"Munnar, Kerala"}
+];
+const cards=document.getElementById("cards");
+function render(list){cards.innerHTML="";if(!list.length){cards.innerHTML='<p class="sub">No destinations found. Try another search.</p>';return}list.forEach(d=>{const c=document.createElement("article");c.className="card";c.innerHTML='<div class="pic">'+d.icon+'</div><div class="content"><h3></h3><p class="description"></p><div class="cost">Illustrative stay budget <b></b><span>per room, per night · sample only</span></div><div class="actions"><a class="book" target="_blank" rel="noopener noreferrer">Find hotels &amp; booking options ↗</a></div></div>';c.querySelector("h3").textContent=d.name;c.querySelector(".description").textContent=d.about;c.querySelector(".cost b").textContent=d.stay;c.querySelector(".book").href="https://www.google.com/travel/search?q="+encodeURIComponent("hotels in "+d.query);cards.appendChild(c)})}
+render(destinations);
+const videoSelect=document.getElementById("videoPlace");destinations.forEach(d=>{const option=document.createElement("option");option.value=d.name;option.textContent=d.name;videoSelect.appendChild(option)});
+document.getElementById("searchBtn").addEventListener("click",search);document.getElementById("search").addEventListener("input",search);
+function search(){const q=document.getElementById("search").value.toLowerCase().trim();render(destinations.filter(d=>(d.name+" "+d.about+" "+d.type).toLowerCase().includes(q)))}
+document.getElementById("togglePassword").addEventListener("click",function(){const p=document.getElementById("password"),visible=p.type==="password";p.type=visible?"text":"password";this.setAttribute("aria-label",visible?"Hide password":"Show password");this.title=visible?"Hide password":"Show password";this.textContent=visible?"🙈":"👁"});
+document.getElementById("loginForm").addEventListener("submit",function(e){e.preventDefault();const name=document.getElementById("loginName").value.trim();if(!name){document.getElementById("loginError").textContent="Please enter your name.";return}document.getElementById("welcome").textContent="Welcome, "+name+"! Find your next destination.";document.getElementById("loginPage").classList.add("hidden");document.getElementById("site").classList.remove("hidden");window.scrollTo(0,0)});
+document.getElementById("logout").addEventListener("click",function(){document.getElementById("site").classList.add("hidden");document.getElementById("loginPage").classList.remove("hidden");document.getElementById("loginForm").reset();window.scrollTo(0,0)});
+document.getElementById("makePrompt").addEventListener("click",function(){const d=destinations.find(x=>x.name===videoSelect.value);const box=document.getElementById("prompt");box.textContent="Create a short, cinematic travel video about "+d.name+". Show its distinctive scenery and local atmosphere: "+d.about+" Use smooth camera movement, warm natural light, respectful depictions of local people and culture, and gentle instrumental music. Add a title card: ‘Discover "+d.name+"’.";box.classList.remove("hidden")});
+</script>
+</body>
+</html>
